@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="description" content="NETZLIX — discover movies and series.">
+<title>NETZLIX — Stream your world</title>
+<style>
+:root{--bg:#090909;--panel:#171717;--panel2:#222;--red:#e50914;--text:#f5f5f5;--muted:#aaa;--line:#303030;--nav:rgba(8,8,8,.92)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.muted{color:var(--muted)}.topbar{height:66px;position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:26px;padding:0 4.5%;background:linear-gradient(180deg,rgba(0,0,0,.94),rgba(0,0,0,.62));backdrop-filter:blur(12px);transition:.25s}.brand{font-size:27px;font-weight:950;letter-spacing:-1.6px;color:var(--red);cursor:pointer}.navlinks{display:flex;gap:20px;align-items:center}.navlinks button,.navright button{background:none;color:#ddd;padding:8px 0;font-size:13px}.navlinks button.active,.navlinks button:hover{color:white;font-weight:800}.navright{margin-left:auto;display:flex;align-items:center;gap:17px}.searchbox{width:min(220px,30vw);display:flex;border:1px solid #777;background:#000;padding:7px 9px;gap:6px}.searchbox input{width:100%;min-width:0;background:transparent;color:white;border:0;outline:0}.avatar-mini{width:32px;height:32px;border-radius:6px;background:var(--red);color:white;font-weight:900}.hero{min-height:580px;height:76vh;max-height:760px;position:relative;display:flex;align-items:flex-end;padding:120px 5% 95px;background:#191919 center 28%/cover no-repeat;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.52) 48%,rgba(0,0,0,.08) 100%),linear-gradient(0deg,var(--bg),transparent 48%)}.hero-content{max-width:590px;animation:rise .65s ease both}.eyebrow{font-size:12px;letter-spacing:3px;color:#ddd;font-weight:800;text-transform:uppercase}.hero-logo{max-width:min(420px,80vw);max-height:130px;object-fit:contain;object-position:left center;display:block;margin:15px 0}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;margin:12px 0;font-weight:950;letter-spacing:-1.7px}.hero p{font-size:15px;line-height:1.6;color:#e0e0e0;max-width:540px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.meta{display:flex;gap:11px;align-items:center;flex-wrap:wrap;color:#ddd;font-size:13px;margin:13px 0}.rating{color:#46d369;font-weight:800}.pill{border:1px solid #777;border-radius:3px;padding:2px 6px;font-size:11px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{padding:11px 19px;border-radius:4px;font-weight:850;background:#f2f2f2;color:#111;display:inline-flex;gap:8px;align-items:center;justify-content:center}.btn:hover{filter:brightness(.86)}.btn.red{background:var(--red);color:white}.btn.ghost{background:rgba(100,100,100,.65);color:white}.content{padding:0 4.5% 55px;margin-top:-22px;position:relative;z-index:2}.section{margin:30px 0 34px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section h2{font-size:20px;margin:0;font-weight:850}.row-scroll{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 16px;scrollbar-width:thin;scrollbar-color:#555 transparent}.card{position:relative;flex:0 0 154px;aspect-ratio:2/3;background:#202020;border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .23s,box-shadow .23s}.card:hover{transform:scale(1.055);z-index:3;box-shadow:0 12px 30px #000b}.card img{width:100%;height:100%;object-fit:cover;display:block}.card .fallback{height:100%;display:grid;place-items:center;text-align:center;padding:12px;font-weight:900;background:linear-gradient(145deg,#343434,#111)}.card .shade{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.95));opacity:.9}.card .card-title{position:absolute;bottom:9px;left:9px;right:9px;font-size:12px;font-weight:800;line-height:1.25}.rank-card{flex-basis:205px;aspect-ratio:2.1/1;display:flex;align-items:center;overflow:visible;background:transparent}.rank-num{font-size:clamp(88px,13vw,150px);font-weight:1000;line-height:.8;letter-spacing:-12px;color:#090909;-webkit-text-stroke:2px #777;text-shadow:3px 4px 0 #333;z-index:1;margin-right:-17px}.rank-card .card{flex:0 0 118px;width:118px;height:177px;aspect-ratio:auto}.rank-card .card:hover{transform:scale(1.035)}.empty{padding:18px;color:#999;font-size:13px}.page{padding:100px 5% 55px;min-height:80vh}.page-title{font-size:32px;margin:0 0 20px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.toolbar input,.toolbar select,.auth-form input,.profile-form input{background:#171717;border:1px solid #444;color:white;border-radius:4px;padding:11px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:18px}.grid .card{width:100%;flex:auto}.detail-backdrop{position:fixed;inset:0;background:#000d;z-index:50;display:none;overflow:auto;padding:25px 12px}.detail-backdrop.show{display:block}.detail{position:relative;max-width:900px;margin:30px auto;background:#171717;border-radius:10px;overflow:hidden;box-shadow:0 20px 80px #000}.detail-hero{height:340px;background:center 30%/cover no-repeat;position:relative;padding:35px;display:flex;align-items:flex-end}.detail-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#171717,transparent 85%),linear-gradient(90deg,#171717aa,transparent)}.detail-hero-inner{position:relative;z-index:1}.detail-logo{max-width:320px;max-height:105px;object-fit:contain;object-position:left bottom}.detail-body{padding:5px 35px 35px}.detail-description{line-height:1.6;color:#ddd;max-width:760px}.detail-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 25px;color:#bbb;font-size:13px;margin-top:20px}.detail-info b{color:#fff}.close{position:absolute;right:15px;top:15px;z-index:4;width:36px;height:36px;border-radius:50%;background:#111;color:#fff;font-size:22px}.player{position:fixed;inset:0;background:#000;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}.player.show{display:flex}.player video,.player iframe{width:min(100%,1100px);max-height:80vh;background:#111}.player-message{max-width:520px;text-align:center;color:#ddd;line-height:1.6}.player-top{width:min(100%,1100px);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.player-controls{display:flex;gap:10px;margin-top:12px}.auth-screen,.profiles-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,#252525,#050505 70%);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}.auth-screen.show,.profiles-screen.show{display:flex}.auth-box{width:min(420px,100%);background:rgba(17,17,17,.97);padding:30px;border-radius:12px;border:1px solid #444;box-shadow:0 24px 90px #000b}.auth-box .brand{font-size:34px;margin-bottom:20px}.auth-box h2{font-size:28px}.auth-box .btn{width:100%;min-height:46px}.auth-box a{color:#fff;font-weight:750}.auth-box input:focus{outline:2px solid #e50914;outline-offset:1px}.auth-box h2{margin:0 0 8px}.auth-form{display:grid;gap:12px;margin-top:20px}.auth-form input{width:100%}.auth-note{font-size:12px;line-height:1.5;color:#aaa}.profile-wrap{width:min(800px,100%);text-align:center}.profile-list{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:25px 0}.profile-card{background:none;color:white;width:120px}.profile-avatar{width:100px;height:100px;border-radius:9px;background:linear-gradient(135deg,#555,#222);display:grid;place-items:center;font-size:44px;margin:auto auto 10px;border:3px solid transparent}.profile-card:hover .profile-avatar{border-color:white}.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:7px}.signup-avatars{display:flex;justify-content:center;gap:16px;margin:8px 0 12px}.signup-avatars label{cursor:pointer}.signup-avatars input{accent-color:#e50914}.signup-avatars img{display:block;width:68px;height:68px;object-fit:cover;border-radius:10px;border:2px solid #555;margin-top:5px}.signup-avatars input:checked+img{border:3px solid #e50914;box-shadow:0 0 15px #e5091480}.footer{border-top:1px solid #222;padding:28px 5%;color:#777;font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#eee;color:#111;padding:12px 18px;border-radius:5px;z-index:120;opacity:0;pointer-events:none;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.loader{padding:70px 20px;text-align:center;color:#aaa}.spinner{width:28px;height:28px;border:3px solid #444;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}.intro{position:fixed;inset:0;z-index:110;background:#050505;display:none;align-items:center;justify-content:center;animation:introOut .8s 2.4s forwards}.intro-logo{font-size:clamp(42px,9vw,90px);font-weight:1000;letter-spacing:-5px;color:var(--red);animation:logoIn 1.4s ease both;text-shadow:0 0 35px #e5091470}.intro.show{display:flex;animation:none}.intro.show .intro-logo{animation:logoIn 1.4s ease both}.intro.skip{display:none}@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes logoIn{0%{opacity:0;transform:scale(.7);filter:blur(12px)}70%{opacity:1;transform:scale(1.06);filter:blur(0)}100%{transform:scale(1)}}@keyframes introOut{to{opacity:0;visibility:hidden;pointer-events:none}}@media(max-width:760px){.topbar{height:58px;padding:0 15px;gap:14px}.brand{font-size:23px}.navlinks{gap:12px;overflow:auto;white-space:nowrap}.navlinks button{font-size:12px}.navlinks button:nth-child(n+4){display:none}.navright{gap:10px}.searchbox{width:120px}.hero{height:69vh;min-height:520px;padding:110px 20px 75px;background-position:60% center}.hero:before{background:linear-gradient(90deg,#000d,#0005),linear-gradient(0deg,var(--bg),transparent 55%)}.hero p{font-size:13px;-webkit-line-clamp:3}.content{padding:0 15px 40px}.section h2{font-size:17px}.card{flex-basis:125px}.rank-card{flex-basis:172px}.rank-card .card{flex-basis:100px;width:100px;height:150px}.rank-num{font-size:100px;letter-spacing:-10px}.page{padding:85px 16px 40px}.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:11px}.detail-hero{height:260px;padding:20px}.detail-body{padding:5px 20px 25px}.detail-info{grid-template-columns:1fr}.detail-logo{max-width:240px}.footer{padding:22px 16px}.navright .sign-label{display:none}}
+
+/* NETZLIX cinematic motion + related titles */
+.intro{overflow:hidden;background:radial-gradient(ellipse at center,#260609 0%,#090909 48%,#000 100%);flex-direction:column;gap:20px}
+.intro:before,.intro:after{content:"";position:absolute;width:55vw;height:55vw;max-width:520px;max-height:520px;border:1px solid #e5091430;border-radius:50%;box-shadow:0 0 90px #e5091420,inset 0 0 90px #e5091415;animation:orbitGlow 5s ease-in-out infinite alternate}
+.intro:after{width:75vw;height:75vw;animation-delay:-2s;opacity:.45}
+.intro-mark{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(76px,17vw,170px);font-weight:1000;letter-spacing:-.085em;color:#f20b1b;text-shadow:0 0 18px #e5091477,0 0 65px #e5091455;line-height:1}
+.intro-n{display:inline-block;transform-origin:center;animation:introN 1.35s cubic-bezier(.2,.8,.2,1) both}
+.intro-rest{display:inline-block;overflow:hidden;max-width:0;opacity:0;animation:introRest 1s 1.25s cubic-bezier(.2,.8,.2,1) forwards;letter-spacing:-.075em}
+.intro-tagline{z-index:2;color:#aaa;font-size:10px;letter-spacing:.48em;opacity:0;animation:taglineIn .7s 2.1s ease forwards}
+.intro-particles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ff4350 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,35px 45px;opacity:.18;animation:particleDrift 12s linear infinite}
+@keyframes introN{0%{opacity:0;transform:scale(.18) rotate(-12deg);filter:blur(18px)}65%{opacity:1;transform:scale(1.12);filter:blur(0)}100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes introRest{0%{max-width:0;opacity:0;transform:translateX(25px);filter:blur(8px)}100%{max-width:6em;opacity:1;transform:translateX(0);filter:blur(0)}}
+@keyframes taglineIn{to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(10px)}}
+@keyframes orbitGlow{from{transform:scale(.86) rotate(0);opacity:.2}to{transform:scale(1.08) rotate(35deg);opacity:.7}}
+@keyframes particleDrift{to{background-position:83px 166px,172px 182px}}
+.card{animation:cardReveal .55s both;will-change:transform}
+.card:hover{transform:translateY(-7px) scale(1.055);box-shadow:0 18px 38px #000c,0 0 0 1px #ffffff18}
+.section{animation:sectionReveal .6s both}
+.hero-content{animation:heroCinematic .9s cubic-bezier(.2,.8,.2,1) both}
+.btn{transition:transform .2s,filter .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0008}
+.detail-backdrop.show .detail{animation:detailEnter .45s cubic-bezier(.2,.8,.2,1) both}
+.related-section{margin-top:34px;padding-top:26px;border-top:1px solid #333}
+.related-heading span{font-size:10px;letter-spacing:.3em;color:#e50914;font-weight:900}
+.related-heading h2{font-size:24px;margin:7px 0}
+.related-heading p{color:#aaa;font-size:13px;margin:0 0 12px}
+.related-row .card{flex-basis:145px}
+.related-empty{padding:18px 0;color:#999;font-size:13px}
+@keyframes cardReveal{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sectionReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes heroCinematic{from{opacity:0;transform:translateY(28px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes detailEnter{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:760px){.intro-mark{font-size:clamp(68px,18vw,112px);letter-spacing:-.09em}.intro-tagline{font-size:8px;letter-spacing:.32em}.related-heading h2{font-size:20px}.related-row .card{flex-basis:120px}}
+@media(prefers-reduced-motion:reduce){.intro-mark span,.intro-tagline,.intro-particles,.card,.section,.hero-content{animation:none!important;transition:none!important}}
+
+
+/* DESKTOP EDITION: neon hover cards, shelf controls and comfortable widescreen spacing */
+@media(min-width:761px){
+  .topbar{height:76px;padding-left:5.2%;padding-right:5.2%;gap:34px}
+  .brand{font-size:32px}.navlinks{gap:26px}.navlinks button,.navright button{font-size:14px}
+  .hero{height:82vh;min-height:650px;max-height:900px;padding-left:6%;padding-bottom:105px}
+  .hero-content{max-width:680px}.hero h1{font-size:clamp(48px,4.2vw,72px)}.hero p{font-size:17px;max-width:620px}
+  .content{padding-left:5.2%;padding-right:5.2%;padding-bottom:75px;margin-top:-28px}
+  .section{margin:38px 0 44px}.section h2{font-size:23px}.row-scroll{gap:17px;padding:12px 5px 22px;scrollbar-width:none}.row-scroll::-webkit-scrollbar{display:none}
+  .card{flex-basis:190px;border:1px solid transparent;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+  .card:hover,.card:focus-visible{transform:translateY(-8px) scale(1.055);border-color:#ff2533;outline:none;box-shadow:0 0 5px #ff1728,0 0 14px #e50914,0 0 30px #e5091477,0 18px 40px #000d}
+  .rank-card{flex-basis:248px}.rank-card .card{flex-basis:145px;width:145px;height:218px}
+  .rank-num{font-size:clamp(112px,9vw,164px)}
+  .row-arrows{display:flex;gap:9px}.row-arrow{width:38px;height:38px;border-radius:50%;background:#202020;color:#fff;border:1px solid #555;font-size:30px;line-height:1;display:grid;place-items:center;transition:.2s}
+  .row-arrow:hover{background:var(--red);border-color:#ff4652;box-shadow:0 0 15px #e5091499;transform:scale(1.08)}
+  .page{padding:120px 5.2% 75px;min-height:calc(100vh - 76px)}.page-title{font-size:40px}.grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:24px}.grid .card{width:100%}
+  .detail{max-width:1120px;margin:45px auto}.detail-hero{height:430px;padding:48px}.detail-body{padding:12px 48px 48px}.detail-description{font-size:16px;max-width:900px}.detail-info{font-size:14px}
+  .related-row .card{flex-basis:180px}.related-heading{position:relative}.related-arrows{display:flex;gap:9px;position:absolute;right:0;top:10px}
+}
+.card:focus-visible{outline:2px solid #ff2635;outline-offset:3px}
+.page-scroll-controls{position:fixed;right:20px;bottom:92px;z-index:25;display:flex;flex-direction:column;gap:8px}
+.page-scroll-controls button,.back-top{width:42px;height:42px;border-radius:50%;background:#171717dd;color:#fff;border:1px solid #555;font-size:24px;box-shadow:0 4px 18px #0009;backdrop-filter:blur(8px);transition:.2s}
+.page-scroll-controls button:hover,.back-top:hover{background:var(--red);border-color:#ff4350;box-shadow:0 0 16px #e5091499}
+.back-top{position:fixed;right:20px;bottom:42px;z-index:25;display:grid;place-items:center;font-size:22px}
+@media(max-width:760px){.page-scroll-controls{right:10px;bottom:75px}.page-scroll-controls button,.back-top{width:36px;height:36px}.back-top{right:10px;bottom:34px}.row-arrows{display:none}}
+
+
+/* NETZLIX desktop shelf controls: arrows sit at the left/right edges of each movie row. */
+.shelf-wrap{position:relative;min-width:0}.shelf-wrap .row-scroll{scroll-behavior:smooth;scroll-snap-type:x proximity;padding-left:48px;padding-right:48px;scrollbar-width:none}.shelf-wrap .row-scroll::-webkit-scrollbar{display:none}.shelf-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:42px;height:72px;border:1px solid #ffffff45;border-radius:8px;background:#090909d9;color:#fff;font-size:38px;line-height:1;display:grid;place-items:center;box-shadow:0 0 18px #000b;transition:background .18s,box-shadow .18s}.shelf-arrow:hover{background:#e50914;box-shadow:0 0 20px #e50914aa}.shelf-left{left:0}.shelf-right{right:0}.row-scroll>.card,.row-scroll>.rank-card{scroll-snap-align:start}.section-head{margin-bottom:8px}.loader{min-height:210px}
+@media(max-width:760px){.shelf-arrow{width:32px;height:54px;font-size:30px}.shelf-wrap .row-scroll{padding-left:36px;padding-right:36px}.page-scroll-controls{display:none}}
+
+
+/* NETZLIX TV EDITION — remote navigation focus. Existing PC styles and features are preserved. */
+.tv-focused,
+.card.tv-focused,
+button.tv-focused,
+input.tv-focused,
+select.tv-focused,
+.profile-card.tv-focused,
+.btn.tv-focused {
+  outline: 2px solid #ff2635 !important;
+  outline-offset: 3px !important;
+  border-color: #ff2635 !important;
+  box-shadow: 0 0 5px #ff1728, 0 0 14px #e50914,
+              0 0 30px #e5091499, 0 0 48px #e5091466 !important;
+  z-index: 12;
+}
+.card.tv-focused { transform: translateY(-5px) scale(1.045); }
+button.tv-focused, .btn.tv-focused, .profile-card.tv-focused {
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid #ff2635;
+  outline-offset: 4px;
+  box-shadow: 0 0 8px #e50914, 0 0 22px #e5091488;
+}
+@media (min-width: 761px) {
+  .card { scroll-margin: 110px 55px; }
+}
+
+</style>
+</head>
+<body>
+<div class="intro" id="intro"><div class="intro-particles" aria-hidden="true"></div><div class="intro-mark"><span class="intro-n">N</span><span class="intro-rest">ETZLIX</span></div><div class="intro-tagline">YOUR ENTERTAINMENT UNIVERSE</div><button class="close" style="top:18px;right:18px" onclick="skipIntro()" aria-label="Skip intro">×</button><audio id="introSound" preload="auto" src="https://jumpshare.com/share/QKnqZCCDROtO4TPAFdEn"></audio></div>
+<header class="topbar" id="topbar"><div class="brand" onclick="go('home')">NETZLIX</div><nav class="navlinks"><button data-page="home" class="active" onclick="go('home')">Home</button><button data-page="movies" onclick="go('movies')">Movies</button><button data-page="series" onclick="go('series')">Series</button><button data-page="popular" onclick="go('popular')">New &amp; Popular</button><button data-page="mylist" onclick="go('mylist')">My List</button></nav><div class="navright"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Titles, people, genres" oninput="searchLive(this.value)" aria-label="Search"></label><button id="accountButton" onclick="accountAction()">Sign In</button><button class="avatar-mini" id="profileButton" onclick="showProfiles()" title="Profiles">N</button></div></header>
+<main id="app"><section id="homePage"><section class="hero" id="hero"><div class="hero-content"><div class="eyebrow">NETZLIX ORIGINAL • FEATURED</div><img class="hero-logo hidden" id="heroLogo" alt=""><h1 id="heroTitle">Discover your next favourite</h1><div class="meta" id="heroMeta"></div><p id="heroDescription">Your movies and series, all in one place.</p><div class="actions"><button class="btn" id="heroPlay" onclick="playFeatured()">▶ Play</button><button class="btn ghost" id="heroInfo" onclick="openFeatured()">ⓘ More Info</button></div></div></section><div class="content" id="homeRows"><div class="loader"><div class="spinner"></div>Loading NETZLIX catalogue…</div></div></section><section id="listingPage" class="page hidden"><h1 class="page-title" id="listingTitle">Movies</h1><div class="toolbar"><input id="filterText" placeholder="Search this catalogue" oninput="renderListing()"><select id="genreFilter" onchange="renderListing()"><option value="">All genres</option></select><select id="sortFilter" onchange="renderListing()"><option value="rank">Rank</option><option value="rating">IMDb rating</option><option value="newest">Newest</option><option value="az">A–Z</option></select></div><div class="grid" id="listingGrid"></div></section><section id="searchPage" class="page hidden"><h1 class="page-title">Search results</h1><div class="grid" id="searchGrid"></div></section><section id="myListPage" class="page hidden"><h1 class="page-title">My List</h1><div class="toolbar"><select id="myListType" onchange="renderMyList()"><option value="all">Everything</option><option value="Movie">Movies</option><option value="Series">Series</option></select></div><div class="grid" id="myListGrid"></div></section><section id="popularPage" class="page hidden"><h1 class="page-title">New &amp; Popular</h1><div class="grid" id="popularGrid"></div></section></main>
+<footer class="footer"><div>NETZLIX · Your entertainment universe</div><div>About Us　 Contact　 Privacy Policy　 Terms &amp; Conditions　 Help Center　 FAQ</div><div>© 2026 NETZLIX. All Rights Reserved.</div></footer>
+<div class="detail-backdrop" id="detailBackdrop" onclick="if(event.target===this)closeDetails()"><article class="detail"><button class="close" onclick="closeDetails()">×</button><div class="detail-hero" id="detailHero"><div class="detail-hero-inner"><img class="detail-logo hidden" id="detailLogo" alt=""><h1 id="detailTitle"></h1><div class="meta" id="detailMeta"></div></div></div><div class="detail-body"><p class="detail-description" id="detailDescription"></p><div class="actions"><button class="btn red" id="detailPlay">▶ Play Now</button><button class="btn ghost" id="detailTrailer">▷ Watch Trailer</button><button class="btn ghost" id="detailSave">＋ My List</button><button class="btn ghost" id="detailShare">↗ Share</button></div><div class="detail-info" id="detailInfo"></div><section class="related-section" id="relatedSection"><div class="related-heading"><span>DISCOVER MORE</span><h2>More Like This</h2><p>More movies and series from the same genres.</p></div><div class="row-scroll related-row" id="relatedGrid"></div></section></div></article></div>
+<div class="player" id="player"><div class="player-top"><b id="playerTitle">NETZLIX Player</b><button class="btn ghost" onclick="closePlayer()">✕ Close</button></div><div id="playerStage" class="player-message"></div><div class="player-controls"><button class="btn ghost" onclick="toggleFullscreen()">⛶ Fullscreen</button></div></div>
+<div class="auth-screen" id="authScreen"><div class="auth-box"><div class="brand">NETZLIX</div><h2 id="authHeading">Welcome to NETZLIX</h2><p class="muted" id="authSub">Sign up or log in to continue.</p><form class="auth-form" onsubmit="submitAuth(event)"><input id="authEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="authPassword" type="password" placeholder="Password" autocomplete="new-password" minlength="6" required><div id="signupAvatarPicker"><p class="auth-note">Choose your avatar</p><div class="signup-avatars"><label><input type="radio" name="signupAvatar" value="0" checked><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJhixZ-PE_Q84pEwXqY8Jd8EBNoa_89hp-_co6wouGN-DnvsfSr84vEHc&s=10" alt="Avatar 1"></label><label><input type="radio" name="signupAvatar" value="1"><img src="https://i.pinimg.com/564x/a4/c6/5f/a4c65f709d4c0cb1b4329c12beb9cd78.jpg" alt="Avatar 2"></label><label><input type="radio" name="signupAvatar" value="2"><img src="https://pin.it/3wWcuXdAs" alt="Avatar 3"></label></div></div><button class="btn red" id="authSubmit">Sign Up</button></form><p class="auth-note" id="authToggle">Already registered? <a href="#" onclick="toggleAuthMode(event)">Log in</a></p><p class="auth-note" id="authStatus">Your account is saved on this device only.</p></div></div>
+<div class="profiles-screen" id="profilesScreen"><div class="profile-wrap"><div class="brand">NETZLIX</div><h1>Who's watching?</h1><p class="muted">Choose your avatar to continue.</p><div class="profile-list" id="profileList"></div><button class="btn ghost" onclick="localLogout()">Use another account</button></div></div>
+<div class="page-scroll-controls" aria-label="Page scrolling"><button onclick="scrollPage(-1)" title="Scroll up" aria-label="Scroll up">⌃</button><button onclick="scrollPage(1)" title="Scroll down" aria-label="Scroll down">⌄</button></div><button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" title="Back to top">↑</button><div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+'use strict';
+// NETZLIX CONFIGURATION: paste your own Firebase web-app config below to enable real authentication.
+const FIREBASE_CONFIG = {apiKey:"YOUR_FIREBASE_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",appId:"YOUR_FIREBASE_APP_ID"};
+const SHEET_ID='17xeiQGg_k8u-O50NA2dceMXATAkV0Qc8X6y4BTOyYdc';
+// Change SHEET_GID only if your catalogue is on a different tab.
+const SHEET_GID=''; // Blank = use the spreadsheet's first tab; set a tab gid here only if needed.
+const SHEET_CSV_URL=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv${SHEET_GID?`&gid=${SHEET_GID}`:''}`;
+const SHEET_GVIZ_URL=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq${SHEET_GID?`?gid=${SHEET_GID}`:''}`;
+const REFRESH_MS=5*60*1000;
+let catalog=[],featured=null,currentItem=null,authMode='signin',firebaseAuth=null,currentUser=null,currentProfile='Main',currentPage='home',activeObjectUrl=null,rowCounter=0;
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function skipIntro(){const el=$('intro'),sound=$('introSound');const wasShowing=el.classList.contains('show');window.clearTimeout(window.netzIntroTimer);el.classList.remove('show');el.classList.add('skip');if(sound){sound.pause();sound.currentTime=0}if(wasShowing)renderCurrentPage();}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function parseCSV(text){const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c}else if(c==='"')quoted=true;else if(c===','){row.push(cell);cell=''}else if(c==='\n'){row.push(cell.replace(/\r$/,''));if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell.replace(/\r$/,''));if(row.some(x=>x.trim()))rows.push(row);return rows}
+function normalizeRows(rows){if(!rows.length)return[];const start=/title/i.test(rows[0][0]||'')?1:0;return rows.slice(start).map((r,i)=>({id:String(i)+'-'+(r[0]||'').trim(),title:(r[0]||'').trim(),poster:(r[1]||'').trim(),watch:(r[2]||'').trim(),genre:(r[3]||'').trim(),rank:Number(r[4])||9999,banner:(r[5]||'').trim(),description:(r[6]||'').trim(),quality:(r[7]||'').trim(),type:/series|tv|show/i.test(r[8]||'')?'Series':/movie|film/i.test(r[8]||'')?'Movie':(r[8]||'').trim(),imdb:(r[9]||'').trim(),cast:(r[10]||'').trim(),duration:(r[11]||'').trim(),director:(r[12]||'').trim(),releaseDate:(r[13]||'').trim(),ageRating:(r[14]||'').trim(),language:(r[15]||'').trim(),trailer:(r[16]||'').trim(),logo:(r[17]||'').trim()})).filter(x=>x.title)}
+function loadSheetViaJSONP(){return new Promise((resolve,reject)=>{
+ const callbackName='NETZLIX_GVIZ_CALLBACK_'+Date.now();let finished=false;const script=document.createElement('script');
+ const finish=(error,value)=>{if(finished)return;finished=true;clearTimeout(timer);script.remove();try{delete window[callbackName]}catch{};error?reject(error):resolve(value)};
+ const timer=setTimeout(()=>finish(new Error('Google Sheets timed out. Check sharing permissions and internet connection.')),18000);
+ window[callbackName]=(response)=>{if(!response||response.status==='error'){const msg=response?.errors?.[0]?.detailed_message||'Google Sheet is not publicly readable.';finish(new Error(msg));return;}const table=response.table;if(!table?.rows){finish(new Error('The first sheet tab has no readable rows.'));return;}const rows=table.rows.map(row=>(row.c||[]).map(cell=>cell?(cell.f??cell.v??''):'').map(value=>value instanceof Date?value.toISOString():String(value)));finish(null,rows)};
+ script.onerror=()=>finish(new Error('Google Sheets could not be reached. Check that sharing is set to Anyone with the link → Viewer.'));
+ script.src=`${SHEET_GVIZ_URL}${SHEET_GVIZ_URL.includes('?')?'&':'?'}tqx=${encodeURIComponent('out:json;responseHandler:'+callbackName)}&_=${Date.now()}`;document.head.appendChild(script);
+ })}
+async function loadCatalog(showMessage=false){const status=$('homeRows');if(!catalog.length&&status)status.innerHTML='<div class="loader"><div class="spinner"></div>Connecting to your Google Sheet…</div>';try{let rows;try{rows=await loadSheetViaJSONP()}catch(jsonpError){console.warn('Google Visualization request failed; trying CSV fallback.',jsonpError);const res=await fetch(SHEET_CSV_URL+'&_='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('Google Sheet returned HTTP '+res.status+'. Set General access to Anyone with the link → Viewer.');const raw=await res.text();if(/<html|accounts.google.com/i.test(raw.slice(0,500)))throw new Error('Google Sheet is private or requires sign-in. Set General access to Anyone with the link → Viewer.');rows=parseCSV(raw)}const next=normalizeRows(rows);if(!next.length)throw new Error('No catalogue rows found. Confirm the first tab has data in columns A–R and a title column in A.');catalog=next;if(!featured)featured=catalog.find(x=>x.banner)||catalog[0];renderHome();if(currentPage!=='home')renderCurrentPage();if(showMessage)toast('Catalogue refreshed: '+catalog.length+' titles');}catch(e){console.error('NETZLIX catalogue error:',e);if(!catalog.length)$('homeRows').innerHTML=`<div class="loader"><b>NETZLIX catalogue could not load.</b><p>${esc(e.message)}</p><p>Check Google Sheets → Share → General access → Anyone with the link → Viewer. Also confirm the first tab contains your A–R catalogue columns.</p><p><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Open Google Sheet</a> <button class="btn red" onclick="loadCatalog(true)">Retry</button></p></div>`;else if(showMessage)toast('Refresh failed: '+e.message)}}
+function validUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}}
+function imageMarkup(item){const u=validUrl(item.poster);return u?`<img loading="lazy" src="${esc(u)}" alt="${esc(item.title)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',textContent:${JSON.stringify(item.title)}}))">`:`<div class="fallback">${esc(item.title)}</div>`}
+function cardHTML(item){return `<div class="card" role="button" tabindex="0" onclick="openDetails('${encodeURIComponent(item.id)}')" onkeydown="if(event.key==='Enter')openDetails('${encodeURIComponent(item.id)}')">${imageMarkup(item)}<div class="shade"></div><div class="card-title">${esc(item.title)}</div></div>`}
+function rowHTML(title,items,ranked=false){if(!items.length)return'';const id='row-'+(++rowCounter);return `<section class="section"><div class="section-head"><h2>${esc(title)}</h2></div><div class="shelf-wrap"><button class="shelf-arrow shelf-left" aria-label="Scroll ${esc(title)} left" onclick="scrollShelf('${id}',-1)">‹</button><div class="row-scroll" id="${id}">${ranked?items.map((x,i)=>`<div class="rank-card"><div class="rank-num">${i+1}</div>${cardHTML(x)}</div>`).join(''):items.map(cardHTML).join('')}</div><button class="shelf-arrow shelf-right" aria-label="Scroll ${esc(title)} right" onclick="scrollShelf('${id}',1)">›</button></div></section>`}
+function byRank(items){return [...items].sort((a,b)=>a.rank-b.rank)}
+function renderHome(){if(!catalog.length)return;rowCounter=0;const h=featured||catalog[0];$('hero').style.backgroundImage=h.banner?`url("${validUrl(h.banner)}")`:h.poster?`url("${validUrl(h.poster)}")`:'';$('heroTitle').textContent=h.title;$('heroDescription').textContent=h.description||'Discover more on NETZLIX.';$('heroMeta').innerHTML=`${h.imdb?`<span class="rating">★ ${esc(h.imdb)} IMDb</span>`:''}${h.releaseDate?`<span>${esc(h.releaseDate)}</span>`:''}${h.quality?`<span class="pill">${esc(h.quality)}</span>`:''}${h.ageRating?`<span class="pill">${esc(h.ageRating)}</span>`:''}${h.type?`<span>${esc(h.type)}</span>`:''}`;const logo=validUrl(h.logo);$('heroLogo').classList.toggle('hidden',!logo);if(logo)$('heroLogo').src=logo;$('heroTitle').classList.toggle('hidden',!!logo);const movies=catalog.filter(x=>x.type==='Movie'),series=catalog.filter(x=>x.type==='Series');let html='';html+=rowHTML('TOP 10 MOVIES',byRank(movies).slice(0,10),true);html+=rowHTML('TOP 10 SERIES',byRank(series).slice(0,10),true);html+=rowHTML('Trending Now',catalog.slice(0,20));html+=rowHTML('Popular Movies',movies);html+=rowHTML('Popular Series',series);html+=rowHTML('Recently Added',[...catalog].sort((a,b)=>dateValue(b.releaseDate)-dateValue(a.releaseDate)).slice(0,20));const genres=[...new Set(catalog.flatMap(x=>x.genre.split(/[,|/]/).map(g=>g.trim()).filter(Boolean)))];genres.forEach(g=>{const found=catalog.filter(x=>x.genre.toLowerCase().includes(g.toLowerCase()));html+=rowHTML(g,found)});$('homeRows').innerHTML=html||'<div class="empty">No titles available.</div>'}
+function scrollShelf(id,direction){const el=$(id);if(!el)return;const amount=Math.max(300,Math.floor(el.clientWidth*.78));el.scrollBy({left:direction*amount,behavior:'smooth'});}
+function scrollPage(direction){window.scrollBy({top:direction*Math.max(560,window.innerHeight*.78),behavior:'smooth'})}
+function dateValue(s){const d=Date.parse(s);return Number.isNaN(d)?0:d}
+function go(page){currentPage=page;['homePage','listingPage','searchPage','myListPage','popularPage'].forEach(id=>$(id).classList.add('hidden'));$('searchInput').value='';document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='home')$('homePage').classList.remove('hidden');if(page==='movies'||page==='series'){ $('listingPage').classList.remove('hidden');$('listingTitle').textContent=page==='movies'?'Movies':'Series';populateGenres();renderListing()}if(page==='popular'){$('popularPage').classList.remove('hidden');$('popularGrid').innerHTML=[...catalog].sort((a,b)=>dateValue(b.releaseDate)-dateValue(a.releaseDate)).map(cardHTML).join('')}if(page==='mylist'){$('myListPage').classList.remove('hidden');renderMyList()}window.scrollTo({top:0,behavior:'smooth'})}
+function populateGenres(){const gs=[...new Set(catalog.flatMap(x=>x.genre.split(/[,|/]/).map(g=>g.trim()).filter(Boolean)))].sort();$('genreFilter').innerHTML='<option value="">All genres</option>'+gs.map(g=>`<option>${esc(g)}</option>`).join('')}
+function renderListing(){const type=currentPage==='movies'?'Movie':'Series',q=$('filterText').value.toLowerCase(),g=$('genreFilter').value,sort=$('sortFilter').value;let a=catalog.filter(x=>x.type===type&&(!q||[x.title,x.genre,x.cast,x.director,x.language].join(' ').toLowerCase().includes(q))&&(!g||x.genre.toLowerCase().includes(g.toLowerCase())));if(sort==='rating')a.sort((x,y)=>(parseFloat(y.imdb)||0)-(parseFloat(x.imdb)||0));else if(sort==='newest')a.sort((x,y)=>dateValue(y.releaseDate)-dateValue(x.releaseDate));else if(sort==='az')a.sort((x,y)=>x.title.localeCompare(y.title));else a=byRank(a);$('listingGrid').innerHTML=a.map(cardHTML).join('')||'<div class="empty">No titles found.</div>'}
+function renderCurrentPage(){if(currentPage==='home')renderHome();else if(currentPage==='movies'||currentPage==='series')renderListing();else if(currentPage==='popular')$('popularGrid').innerHTML=catalog.map(cardHTML).join('');else if(currentPage==='mylist')renderMyList()}
+function searchLive(q){if(!q.trim()){if(currentPage==='search')go('home');return}currentPage='search';['homePage','listingPage','myListPage','popularPage'].forEach(id=>$(id).classList.add('hidden'));$('searchPage').classList.remove('hidden');document.querySelectorAll('.navlinks button').forEach(b=>b.classList.remove('active'));const term=q.toLowerCase();const a=catalog.filter(x=>[x.title,x.genre,x.cast,x.director,x.language].join(' ').toLowerCase().includes(term));$('searchGrid').innerHTML=a.map(cardHTML).join('')||'<div class="empty">No results. Try another title, actor or genre.</div>'}
+function genreTokens(value){return String(value||'').split(/[,|/]/).map(x=>x.trim().toLowerCase()).filter(Boolean)}
+function renderRelated(item){const base=genreTokens(item.genre);const related=catalog.filter(x=>x.id!==item.id&&base.length&&genreTokens(x.genre).some(g=>base.includes(g))).sort((a,b)=>{const am=genreTokens(a.genre).filter(g=>base.includes(g)).length,bm=genreTokens(b.genre).filter(g=>base.includes(g)).length;return bm-am||(Number(a.rank)||9999)-(Number(b.rank)||9999)}).slice(0,18);$('relatedGrid').innerHTML=related.length?related.map(cardHTML).join(''):'<div class="related-empty">No other titles from this genre are available yet.</div>';const head=$('relatedSection').querySelector('.related-heading');if(head&&!head.querySelector('.related-arrows'))head.insertAdjacentHTML('beforeend','<div class="related-arrows"><button class="row-arrow" onclick="scrollShelf(\'relatedGrid\',-1)" aria-label="Scroll related titles left">‹</button><button class="row-arrow" onclick="scrollShelf(\'relatedGrid\',1)" aria-label="Scroll related titles right">›</button></div>')}
+function openDetails(encoded){const item=catalog.find(x=>x.id===decodeURIComponent(encoded));if(!item)return;currentItem=item;$('detailHero').style.backgroundImage=item.banner?`url("${validUrl(item.banner)}")`:item.poster?`url("${validUrl(item.poster)}")`:'';$('detailTitle').textContent=item.title;$('detailDescription').textContent=item.description||'Description not available.';const logo=validUrl(item.logo);$('detailLogo').classList.toggle('hidden',!logo);if(logo)$('detailLogo').src=logo;$('detailTitle').classList.toggle('hidden',!!logo);$('detailMeta').innerHTML=`${item.imdb?`<span class="rating">★ ${esc(item.imdb)} IMDb</span>`:''}${item.quality?`<span class="pill">${esc(item.quality)}</span>`:''}${item.ageRating?`<span class="pill">${esc(item.ageRating)}</span>`:''}${esc(item.type)}`;const fields=[['Genre',item.genre],['Cast',item.cast],['Duration / Episodes',item.duration],['Director',item.director],['Release Date',item.releaseDate],['Age Rating',item.ageRating],['Language',item.language],['Quality',item.quality]];$('detailInfo').innerHTML=fields.filter(x=>x[1]).map(x=>`<div><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('');$('detailPlay').onclick=()=>playItem(item);$('detailTrailer').onclick=()=>playTrailer(item);$('detailSave').textContent=isSaved(item)?'✓ In My List':'＋ My List';$('detailSave').onclick=()=>toggleSaved(item);$('detailShare').onclick=()=>shareItem(item);renderRelated(item);$('detailBackdrop').scrollTop=0;$('detailBackdrop').classList.add('show');document.body.style.overflow='hidden'}
+function closeDetails(){$('detailBackdrop').classList.remove('show');document.body.style.overflow=''}function openFeatured(){if(featured)openDetails(encodeURIComponent(featured.id))}function playFeatured(){if(featured)playItem(featured)}
+function playItem(item){closeDetails();const u=validUrl(item.watch);$('player').classList.add('show');$('playerTitle').textContent=item.title;$('playerStage').innerHTML='';if(!u){$('playerStage').innerHTML='<p>Watch URL is missing or invalid in the Google Sheet.</p>';return}const path=new URL(u).pathname.toLowerCase();if(/\.(mp4|webm|ogg|m4v|mov|m3u8)(?:$|\?)/.test(path)){const v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.src=u;v.style.width='100%';v.addEventListener('error',()=>{$('playerStage').innerHTML='<p>This video URL could not be played by this browser. Use a direct, authorized MP4/WebM/HLS stream URL.</p>'});$('playerStage').append(v);try{v.play().catch(()=>{})}catch{}}else if(/youtube\.com|youtu\.be|vimeo\.com/.test(new URL(u).hostname)){const f=document.createElement('iframe');f.src=embedUrl(u);f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';$('playerStage').append(f)}else{$('playerStage').innerHTML='<p>This link is a webpage, not a recognized direct video stream. NETZLIX will not pretend it is playable. Open the authorized watch page in a new tab instead.</p><a class="btn red" href="'+esc(u)+'" target="_blank" rel="noopener">Open Watch Page ↗</a>'}}
+function embedUrl(u){try{const x=new URL(u);if(x.hostname.includes('youtu.be'))return 'https://www.youtube-nocookie.com/embed/'+x.pathname.slice(1);if(x.hostname.includes('youtube.com')){const id=x.searchParams.get('v');return id?'https://www.youtube-nocookie.com/embed/'+id:u}if(x.hostname.includes('vimeo.com'))return 'https://player.vimeo.com/video/'+x.pathname.split('/').filter(Boolean).pop()}catch{}return u}
+function playTrailer(item){closeDetails();const u=validUrl(item.trailer);if(!u){toast('Trailer URL is not available.');return}const fake={...item,watch:u};playItem(fake)}function closePlayer(){const v=$('playerStage').querySelector('video');if(v){try{v.pause()}catch{}}$('player').classList.remove('show');$('playerStage').innerHTML=''}function toggleFullscreen(){const el=$('playerStage').querySelector('video,iframe');if(el?.requestFullscreen)el.requestFullscreen().catch(()=>{})}
+function userKey(){return currentUser?.uid||localStorage.getItem('netz lix:activeEmail')||'guest'}function storageKey(k){return 'netz lix:'+userKey()+':'+currentProfile+':'+k}function getStore(k,def=[]){try{return JSON.parse(localStorage.getItem(storageKey(k)))||def}catch{return def}}function setStore(k,v){localStorage.setItem(storageKey(k),JSON.stringify(v))}function isSaved(item){return getStore('mylist').includes(item.id)}function toggleSaved(item){const a=getStore('mylist');const n=a.includes(item.id)?a.filter(x=>x!==item.id):[...a,item.id];setStore('mylist',n);$('detailSave').textContent=n.includes(item.id)?'✓ In My List':'＋ My List';toast(n.includes(item.id)?'Added to My List':'Removed from My List');renderMyList()}
+function renderMyList(){const ids=getStore('mylist'),type=$('myListType').value;const a=catalog.filter(x=>ids.includes(x.id)&&(type==='all'||x.type===type));$('myListGrid').innerHTML=a.map(cardHTML).join('')||'<div class="empty">Your list is empty. Add titles from their details page.</div>'}
+async function shareItem(item){const url=location.href.split('#')[0]+'#title='+encodeURIComponent(item.title);try{if(navigator.share)await navigator.share({title:item.title,text:'Discover '+item.title+' on NETZLIX',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast('Link copied')}}catch{}}
+const AVATAR_URLS=['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJhixZ-PE_Q84pEwXqY8Jd8EBNoa_89hp-_co6wouGN-DnvsfSr84vEHc&s=10','https://i.pinimg.com/564x/a4/c6/5f/a4c65f709d4c0cb1b4329c12beb9cd78.jpg','https://pin.it/3wWcuXdAs'];
+const LOCAL_USERS_KEY='netz lix:localUsers';
+function localUsers(){try{return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY))||{}}catch{return {}}}function saveLocalUsers(o){localStorage.setItem(LOCAL_USERS_KEY,JSON.stringify(o))}
+async function passwordDigest(password,salt){const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),iterations:120000,hash:'SHA-256'},key,256);return btoa(String.fromCharCode(...new Uint8Array(bits)))}function makeSalt(){return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))))}
+function accountAction(){if(localStorage.getItem('netz lix:activeEmail'))showProfiles();else openAuth()}
+function openAuth(){authMode='signup';$('authHeading').textContent='Create your account';$('authSub').textContent='Sign up or log in to NETZLIX.';$('authSubmit').textContent='Sign Up';$('signupAvatarPicker').classList.remove('hidden');$('authToggle').innerHTML='Already registered? <a href="#" onclick="toggleAuthMode(event)">Log in</a>';$('authStatus').textContent='Account details are stored locally on this device.';$('authScreen').classList.add('show')}
+function closeAuth(){$('authScreen').classList.remove('show')}function toggleAuthMode(e){e.preventDefault();authMode=authMode==='signup'?'signin':'signup';$('authHeading').textContent=authMode==='signup'?'Create your account':'Log in';$('authSub').textContent=authMode==='signup'?'Enter your email, password and choose an avatar.':'Enter your saved email and password.';$('authSubmit').textContent=authMode==='signup'?'Sign Up':'Log In';$('signupAvatarPicker').classList.toggle('hidden',authMode==='signin');$('authPassword').autocomplete=authMode==='signup'?'new-password':'current-password';$('authToggle').innerHTML=authMode==='signup'?'Already registered? <a href="#" onclick="toggleAuthMode(event)">Log in</a>':'New to NETZLIX? <a href="#" onclick="toggleAuthMode(event)">Sign up</a>'}
+async function submitAuth(e){e.preventDefault();const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value;if(password.length<6){toast('Password must be at least 6 characters.');return}if(!window.crypto?.subtle){toast('Secure password storage needs a modern browser.');return}const users=localUsers();try{if(authMode==='signup'){if(users[email]){toast('Account already exists. Please log in.');return}const salt=makeSalt(),hash=await passwordDigest(password,salt),avatar=Number(document.querySelector('input[name="signupAvatar"]:checked')?.value||0);users[email]={email,salt,hash,avatar};saveLocalUsers(users)}else{const u=users[email];if(!u){toast('Account not found on this device. Please sign up.');return}if(await passwordDigest(password,u.salt)!==u.hash){toast('Incorrect password.');return}}localStorage.setItem('netz lix:activeEmail',email);closeAuth();showProfiles()}catch(err){console.error(err);toast('Could not save account on this device.')}}
+function showProfiles(){const email=localStorage.getItem('netz lix:activeEmail'),u=localUsers()[email];if(!u){openAuth();return}const i=Number.isInteger(Number(u.avatar))?Math.min(2,Math.max(0,Number(u.avatar))):0;const url=AVATAR_URLS[i];$('profileList').innerHTML=`<button class="profile-card" onclick="selectLocalAvatar(${i})"><div class="profile-avatar"><img src="${url}" alt="Your selected avatar" onerror="this.style.display='none';this.parentElement.textContent='N'"></div>${esc(u.email.split('@')[0])}</button>`;$('profilesScreen').classList.add('show')}
+function closeProfiles(){$('profilesScreen').classList.remove('show')}
+async function selectLocalAvatar(i){const email=localStorage.getItem('netz lix:activeEmail'),u=localUsers()[email];if(!u)return;const savedAvatar=Number.isInteger(Number(u.avatar))?Number(u.avatar):0;if(i!==savedAvatar)return;const entered=prompt('Enter your password to unlock NETZLIX');if(entered===null)return;try{if(await passwordDigest(entered,u.salt)!==u.hash){toast('Incorrect password.');return}currentProfile='Main';localStorage.setItem('netz lix:activeAvatar',String(savedAvatar));$('profileButton').innerHTML=`<img src="${AVATAR_URLS[savedAvatar]}" alt="Profile" style="width:32px;height:32px;object-fit:cover;border-radius:6px" onerror="this.parentElement.textContent='N'">`;closeProfiles();playLoginIntro()}catch(e){console.error(e);toast('Password verification failed. Reopen NETZLIX in Chrome or check browser storage permissions.')}}
+function playLoginIntro(){const el=$('intro'),sound=$('introSound');el.classList.remove('skip');el.classList.add('show');if(sound){try{sound.currentTime=0;const p=sound.play();if(p&&p.catch)p.catch(err=>console.warn('Intro sound could not play; check that the Jumpshare link is a direct audio file.',err))}catch(err){console.warn('Intro sound unavailable',err)}}window.clearTimeout(window.netzIntroTimer);window.netzIntroTimer=setTimeout(()=>{el.classList.remove('show');el.classList.add('skip');if(sound){sound.pause();sound.currentTime=0}renderCurrentPage()},4300)}function localLogout(){localStorage.removeItem('netz lix:activeEmail');localStorage.removeItem('netz lix:activeAvatar');closeProfiles();openAuth()}function forgotPassword(){toast('Local accounts cannot reset passwords by email. Use another account or clear this device data.')}function googleSignIn(){toast('Google Sign-In is not enabled in local account mode.')}
+function init(){loadCatalog();setInterval(()=>loadCatalog(false),REFRESH_MS);$('profileButton').textContent='N';const saved=localStorage.getItem('netz lix:activeEmail');if(saved&&localUsers()[saved])showProfiles();else openAuth();}document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetails();closePlayer();closeAuth();closeProfiles()}if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus()}});init();
+
+
+/* NETZLIX TV REMOTE SUPPORT — Arrow keys/D-pad, OK/Enter and Back/Escape. */
+(function installTVRemoteNavigation() {
+  const remoteSelector = [
+    '.card', '.navlinks button', '.navright button', '.btn',
+    '.row-arrow', '.shelf-arrow', '.close', 'input', 'select',
+    '.profile-card', '.page-scroll-controls button', '.back-top'
+  ].join(',');
+
+  function isVisible(el) {
+    if (!el || !el.isConnected || el.disabled || el.getAttribute('aria-hidden') === 'true') return false;
+    if (el.closest('.hidden, [hidden]')) return false;
+    const style = getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 &&
+           r.top < window.innerHeight && r.left < window.innerWidth;
+  }
+
+  function candidates() {
+    return [...document.querySelectorAll(remoteSelector)].filter(isVisible);
+  }
+
+  function markFocus(el) {
+    document.querySelectorAll('.tv-focused').forEach(node => node.classList.remove('tv-focused'));
+    if (!el) return;
+    el.classList.add('tv-focused');
+    try { el.focus({ preventScroll: true }); } catch (_) { el.focus(); }
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+
+  function center(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function moveFocus(direction) {
+    const all = candidates();
+    if (!all.length) return false;
+
+    const current = document.activeElement;
+    if (!all.includes(current)) {
+      const firstCard = all.find(el => el.matches('.card')) || all[0];
+      markFocus(firstCard);
+      return true;
+    }
+
+    const from = center(current);
+    let best = null;
+    let bestScore = Infinity;
+
+    for (const el of all) {
+      if (el === current) continue;
+      const to = center(el);
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      let primary, secondary;
+      if (direction === 'right') { if (dx <= 3) continue; primary = dx; secondary = Math.abs(dy); }
+      else if (direction === 'left') { if (dx >= -3) continue; primary = -dx; secondary = Math.abs(dy); }
+      else if (direction === 'down') { if (dy <= 3) continue; primary = dy; secondary = Math.abs(dx); }
+      else { if (dy >= -3) continue; primary = -dy; secondary = Math.abs(dx); }
+
+      // Prefer items in the same row/column; then choose the nearest in the requested direction.
+      const score = primary + secondary * 1.7 + (secondary > primary * 1.4 ? primary * 1.5 : 0);
+      if (score < bestScore) { bestScore = score; best = el; }
+    }
+
+    if (best) {
+      markFocus(best);
+      return true;
+    }
+
+    // At the edge of a shelf, keep the remote usable by scrolling to the next/previous page area.
+    if (direction === 'down') window.scrollBy({ top: Math.max(280, window.innerHeight * 0.65), behavior: 'smooth' });
+    if (direction === 'up') window.scrollBy({ top: -Math.max(280, window.innerHeight * 0.65), behavior: 'smooth' });
+    return true;
+  }
+
+  document.addEventListener('keydown', function(event) {
+    const keyMap = {
+      ArrowLeft: 'left', Left: 'left',
+      ArrowRight: 'right', Right: 'right',
+      ArrowUp: 'up', Up: 'up',
+      ArrowDown: 'down', Down: 'down'
+    };
+    const direction = keyMap[event.key];
+    if (!direction) return;
+
+    // Let a user edit text normally when a text field is active.
+    const active = document.activeElement;
+    const editing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+    if (editing && (direction === 'left' || direction === 'right')) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    moveFocus(direction);
+  }, true);
+
+  // Remove the red focus glow when focus leaves the interface.
+  document.addEventListener('focusout', function(event) {
+    if (event.target && event.target.classList) event.target.classList.remove('tv-focused');
+  });
+
+  // A mouse/touch selection also receives the same red neon focus treatment.
+  document.addEventListener('focusin', function(event) {
+    const el = event.target;
+    if (el && el.matches && el.matches(remoteSelector)) {
+      document.querySelectorAll('.tv-focused').forEach(node => {
+        if (node !== el) node.classList.remove('tv-focused');
+      });
+      el.classList.add('tv-focused');
+    }
+  });
+
+  // Space and Enter activate focused movie/series cards like a TV remote's OK button.
+  document.addEventListener('keydown', function(event) {
+    if (event.key !== ' ' && event.key !== 'Spacebar') return;
+    const el = document.activeElement;
+    if (el && el.matches && el.matches('.card,[role="button"]')) {
+      event.preventDefault();
+      el.click();
+    }
+  }, true);
+})();
+
+</script>
+</body></html>
